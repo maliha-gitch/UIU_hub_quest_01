@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical Docs · Recursive Soundscapes</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/gritty.css"><link rel="stylesheet" href="../assets/final-calm.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../"><span class="brand-mark">R</span><span>Recursive Soundscapes<small>TECHNICAL DOCUMENTATION</small></span></a><nav class="nav"><a href="../">Home</a><a href="../app/">Studio</a><a href="../architecture/">Architecture</a><a href="../prompt/">Prompt log</a></nav></header><main id="main" class="wrap"><div class="page-head"><div class="crumb">Home / Docs</div><div class="eyebrow">Developer handoff</div><h1>Run it. Understand it. Extend it.</h1><p>A no-build static site that can be opened on any static host or served locally with Python.</p></div><div class="layout"><aside class="rail"><div class="rail-title">Project pages</div><a href="../app/">Studio <small>/app</small></a><a href="../architecture/">Architecture <small>/architecture</small></a><a href="../guide/">User guide <small>/guide</small></a><a href="../data/">Data & privacy <small>/data</small></a><a href="../presentation/">Pitch <small>/presentation</small></a><a href="../prompt/">Prompt log <small>/prompt</small></a><a href="./" aria-current="page">Docs <small>/docs</small></a></aside><div class="content">
+<section class="panel"><div class="eyebrow">Quick start</div><h2>Run locally</h2><pre>cd recursive-soundscapes
+python3 -m http.server 8000
+# Open http://localhost:8000/</pre><p>No npm install, build command, API key, environment variable, or server-side runtime is needed. Any static host can serve the folder.</p></section>
+<section class="panel"><div class="eyebrow">Project structure</div><h2>Files and routes</h2><pre>recursive-soundscapes/
+├── index.html              # Landing page
+├── app/index.html           # Interactive music studio
+├── assets/
+│   ├── site.css             # Shared design system
+│   ├── app.css              # Studio layout and controls
+│   └── app.js               # Recursion, visualization, audio, WAV export
+├── architecture/index.html  # System design and data flow
+├── guide/index.html         # User instructions
+├── data/index.html          # Data and privacy explanation
+├── presentation/index.html  # Pitch story and 3-minute timer
+├── prompt/index.html        # AI prompt / response log
+├── docs/index.html          # This documentation
+├── README.md
+└── PROMPT_LOG.md</pre></section>
+<section class="panel"><div class="eyebrow">Browser support</div><h2>Required browser capabilities</h2><ul><li>Modern browser with JavaScript enabled.</li><li>Web Audio API for live synthesis.</li><li>OfflineAudioContext for WAV export.</li><li>SVG and Canvas support for visualizations.</li><li>Use localhost or HTTPS for the most reliable audio behaviour. Some browsers require a user gesture before audio can start.</li></ul></section>
+<section class="panel"><div class="eyebrow">Known limitations</div><h2>Prototype boundaries</h2><ul><li>Only the Fibonacci recursive call tree is implemented.</li><li>Input is limited to 3–9 to keep the demo responsive.</li><li>Compositions are not persisted after the page is closed or refreshed.</li><li>WAV export is 16-bit PCM stereo. There is no MP3 or MIDI export.</li><li>Audio timbre and ambience are synthesized; there are no external sound libraries or samples.</li></ul></section>
+<section class="panel"><div class="notice">If an AI coding agent is used to modify this repository, preserve its actual prompt and corresponding response in <code>PROMPT_LOG.md</code> before submission. The current file records the ChatGPT-assisted project brief and implementation summary; append any additional agent interactions verbatim.</div></section>
+</div></div></main><footer class="footer"><div class="wrap footer-inner"><div>Recursive Soundscapes · Technical Docs</div><div class="footer-links"><a href="../app/">Launch demo</a><a href="../prompt/">AI prompt log</a></div></div></footer></body></html>

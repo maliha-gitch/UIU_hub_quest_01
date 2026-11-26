@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17151a"><meta name="description" content="Interactive Fibonacci recursion music studio."><title>Studio · Recursive Soundscapes</title><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/app.css"><link rel="stylesheet" href="../assets/gritty.css"><link rel="stylesheet" href="../assets/final-calm.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="../"><span class="brand-mark">R</span><span>Recursive Soundscapes<small>CREATIVE MUSIC STUDIO</small></span></a><nav class="nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../architecture/">Architecture</a><a href="../guide/">Guide</a><a href="../presentation/">Pitch</a><a class="nav-cta" href="./" aria-current="page">Studio · Active</a></nav></header>
+<main id="main" class="wrap studio-wrap">
+  <div class="studio-heading"><div><div class="eyebrow">Interactive recursion playground</div><h1>Recursive Soundscapes</h1><p>Generative music through recursion. Shape the Fibonacci call tree and listen as it becomes sound.</p></div><span class="local-badge"><i></i> Runs locally in your browser</span></div>
+  <div class="studio-grid">
+    <aside class="panel controls-panel" aria-label="Composition controls">
+      <div class="panel-top"><div><div class="eyebrow">01 / Configure</div><h2>Generative engine</h2></div><button class="text-btn" id="reset-btn" type="button">Reset</button></div>
+      <div class="control-group"><div class="control-label"><label for="fib-n">Recursion depth <b id="fib-n-value">7</b></label><span class="hint">F(n)</span></div><input id="fib-n" type="range" min="3" max="9" value="7"><div class="range-ends"><span>3 · gentle</span><span>9 · intricate</span></div></div>
+      <div class="control-group"><div class="control-label"><label for="tempo">Tempo (BPM)</label><b><span id="tempo-value">82</span> BPM</b></div><input id="tempo" type="range" min="55" max="130" value="82"><div class="range-ends"><span>Slow</span><span>Flowing</span></div></div>
+      <div class="control-group"><label for="root-note">Root note</label><select id="root-note"><option value="60">C · Do</option><option value="62">D · Re</option><option value="64">E · Mi</option><option value="65">F · Fa</option><option value="67">G · Sol</option><option value="69">A · La</option><option value="71">B · Ti</option></select></div>
+      <div class="control-group"><label for="scale">Musical scale</label><select id="scale"><option value="pentatonic">Soft pentatonic</option><option value="major">Warm major</option><option value="minor">Dreamy minor</option></select></div>
+      <div class="control-group"><label for="timbre">Sound texture</label><select id="timbre"><option value="sine">Pure · sine</option><option value="triangle">Soft · triangle</option><option value="synth">Rounded · mellow</option></select></div>
+      <div class="control-group"><div class="control-label"><label for="ambience">Ambient level</label><label class="switch"><input id="ambience" type="checkbox" checked aria-label="Enable ambient harmonic pad"><span></span></label></div><p class="control-help">Adds a quiet harmonic pad under the notes.</p></div>
+      <div class="control-group"><div class="control-label"><label for="space">Echo level</label><b><span id="space-value">24</span>%</b></div><input id="space" type="range" min="0" max="55" value="24"></div>
+      <button class="btn primary generate-btn" id="generate-btn" type="button">✦ Generate soundscape</button>
+      <p class="control-foot">Audio is generated in this tab. Nothing is sent to a server.</p>
+    </aside>
+    <section class="studio-main">
+      <div class="stats-grid" aria-live="polite">
+        <div class="stat-card"><span>Recursive calls</span><b id="stat-calls">41</b><small>nodes in the tree</small></div>
+        <div class="stat-card"><span>Fibonacci value</span><b id="stat-fib">13</b><small>F(n) result</small></div>
+        <div class="stat-card"><span>Composition length</span><b id="stat-duration">8.1s</b><small>estimated playback</small></div>
+        <div class="stat-card"><span>Leaf calls</span><b id="stat-leaves">21</b><small>base cases reached</small></div>
+      </div>
+      <section class="panel tree-panel">
+        <div class="panel-top"><div><div class="eyebrow">02 / See the recursion</div><h2>Recursion visualization</h2><p>Every node is one Fibonacci function call. Follow the branches from the root to the base cases.</p></div><span class="legend"><i class="legend-root"></i> Root <i class="legend-branch"></i> Branch</span></div>
+        <div class="tree-viewport" id="tree-viewport"><svg id="tree-svg" role="img" aria-label="Visual tree of recursive Fibonacci calls" viewBox="0 0 1000 430"></svg></div>
+        <div class="tree-footer"><span id="tree-depth-label">Depth: 6 levels</span><span>n ≤ 1 → base case</span><span class="tree-swipe-hint">Swipe horizontally to explore the full tree</span></div>
+      </section>
+      <section class="panel sound-panel">
+        <div class="panel-top"><div><div class="eyebrow">03 / Listen to the pattern</div><h2>Live audio</h2><p>A living waveform responds to the composition as it plays.</p></div><span class="sound-status" id="sound-status">READY</span></div>
+        <div class="visualizer-wrap"><canvas id="visualizer" width="1000" height="260" aria-label="Animated soundscape visualization"></canvas><div class="visualizer-overlay"><span>FIBONACCI ECHO</span><span id="visualizer-time">00:00 / 00:00</span></div></div>
+        <div class="player-row"><div class="player-controls"><button class="play-btn" id="play-btn" type="button" aria-label="Play composition">▶</button><button class="icon-btn" id="stop-btn" type="button" aria-label="Stop composition">■</button><div class="track-meta"><b id="track-title">Fibonacci Echo · No. 07</b><span id="track-subtitle">Soft pentatonic · 82 BPM</span></div></div><button class="btn small export-btn" id="export-btn" type="button">↓ Export WAV</button></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div class="player-note" id="player-note" aria-live="polite">Generate a soundscape, then press play. Use headphones for the full experience.</div>
+      </section>
+      <section class="panel mapping-panel"><div class="eyebrow">How it works</div><h2>Fibonacci echo: how the tree becomes music</h2><div class="mapping-grid"><div><b>01 · Depth</b><span>Moves notes between octaves.</span></div><div><b>02 · Node value</b><span>Selects a note from the chosen scale.</span></div><div><b>03 · Call order</b><span>Sets the rhythmic sequence.</span></div><div><b>04 · Branch side</b><span>Moves notes across stereo space.</span></div></div></section>
+    </section>
+  </div>
+  <p class="studio-disclaimer">Creative prototype · Fibonacci recursion is intentionally limited to n = 3–9 to keep the visualization and composition responsive. Audio playback and WAV export require a modern browser with Web Audio support.</p>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div>Recursive Soundscapes · Browser-only demo</div><div class="footer-links"><a href="../guide/">User guide</a><a href="../architecture/">Architecture</a><a href="../docs/">Technical docs</a></div></div></footer>
+<script src="../assets/app.js" defer></script>
+</body></html>
